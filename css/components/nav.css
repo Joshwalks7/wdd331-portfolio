@@ -7,11 +7,11 @@ nav {
       border-radius: var(--spacing-sm);
       padding: 0 var(--spacing-md);
       text-decoration: none;
-      &:hover {
+      border: 2px solid transparent;
+      &:hover, &:focus-visible {
          color: var(--color-text);
          background-color: var(--color-bg);
-         border: 2px solid var(--color-accent);
-      }
+         border: 2px solid var(--color-accent);      }
    }
    ul {
       margin-top: var(--spacing-sm);

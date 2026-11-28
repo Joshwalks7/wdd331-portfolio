@@ -55,6 +55,7 @@ dist/
 - [Responsive Grid](unit-4/grid-layouts/cards.html)
 - [Container Queries](unit-4/advanced/container-demo.html)
 - [Sticky Positioning](unit-4/advanced/sticky-demo.html)
+- [Motion with CSS](unit-6/motion/index.html)
 
 ## Choose Topics
 - [Bootstrap Choose Topic](https://youtu.be/n4xMBO8K5fQ)
@@ -63,3 +64,4 @@ dist/
 - [Shape-Outside](https://www.youtube.com/watch?v=KY7MboGwRE0)
 - [Logical Properties](https://youtu.be/u-Aw4Pyw2fA)
 - [Masonry CSS](https://youtu.be/WPKIWkG6wYs)
+- [Scroll-Driven Animations](unit-6/motion/index.html)
