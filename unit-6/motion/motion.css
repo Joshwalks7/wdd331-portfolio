@@ -1,0 +1,251 @@
+.card {
+    padding: var(--spacing-md);
+    margin-block: var(--spacing-xl);
+    opacity: 1;
+    transform: translateY(0);
+    .card-link {
+        display: inline-block;
+
+        &:hover,
+        &:focus-visible {
+            color: var(--color-link-hover);
+        }
+    }
+}
+
+nav {
+    a {
+        &:hover,
+        &:focus-visible {
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            border: 2px solid var(--color-accent);
+        }
+    }
+
+    .nav-cta {
+        &:hover,
+        &:focus-visible {
+            color: var(--color-surface);
+            background-color: var(--color-accent-hover);
+            border-color: var(--color-accent-hover);
+        }
+    }
+}
+
+.btn {
+    padding: 0.7rem 1.2rem;
+    border: 2px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: var(--outline-width) solid var(--color-accent);
+        outline-offset: 3px;
+    }
+}
+
+.btn-primary {
+    color: white;
+    background-color: var(--color-accent);
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--color-accent-hover);
+        box-shadow: var(--shadow-md);
+    }
+}
+
+.btn-secondary {
+    /* needs to be a little less noticeable than the primary btn */
+    color: var(--color-accent);
+    background-color: transparent;
+    border-color: var(--color-accent);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-surface);
+        background-color: var(--color-accent);
+    }
+}
+
+.btn-ghost {
+    /* this one doesn't need much weight */
+    color: var(--color-link);
+    background-color: transparent;
+    border-color: color-mix(
+        in oklch,
+        var(--color-accent) 10%,
+        transparent
+    );
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-link-hover);
+        background-color: color-mix(
+            in oklch,
+            var(--color-accent) 10%,
+            transparent
+        );
+    }
+}
+
+/* creating the live pulse animations */
+@keyframes status-pulse {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+.status-badge {
+    color: light-dark(#166534, #dcfce7);
+    background-color: light-dark(#dcfce7, #14532d);
+}
+
+.status {
+    margin-block-end: var(--spacing-md);
+}
+
+.scroll-progress {
+    position: fixed;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: 100%;
+    block-size: 8px;
+    background-color: var(--color-accent);
+    transform-origin: left center;
+    transform: scaleX(1);
+    z-index: 10;
+}
+/* .scroll-progress {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    inline-size: 8px;
+    block-size: 100%;
+    transform-origin: center bottom;
+    transform: scaleY(1);
+} */
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes progress-fill {
+        from {
+            transform: scaleX(0);
+            /* transform: scaleY(0); */
+        }
+
+        to {
+            transform: scaleX(1);
+            /* transform: scaleY(1); */
+        }
+    }
+
+    .scroll-progress {
+        background-image: linear-gradient(to right, var(--color-accent), #22c55e);
+        animation-name: progress-fill;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root); 
+    }
+
+    @keyframes card-reveal {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    .card {
+        transition: transform 340ms ease;
+        animation-name: card-reveal;
+        animation-timing-function: ease-out;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+
+        &:hover {
+            transition: transform 140ms ease-out;
+            transform: scale(1.02);
+        }
+
+        .card-link {
+            transition:
+                color 160ms ease-out,
+                text-decoration-color 160ms ease-out,
+                transform 160ms ease-out;
+
+            &:hover,
+            &:focus-visible {
+                transform: translateX(3px);
+            }
+        }
+    }
+
+    nav {
+        a {
+            transition:
+                color 160ms ease-out,
+                background-color 160ms ease-out;
+        }
+
+        .nav-cta {
+            transition: color 220ms ease-out,
+                background-color 450ms ease-out,
+                border-color 550ms ease-out;
+
+            &:hover,
+            &:focus-visible {
+                transform: translateY(-2px);
+            }
+        }
+    }
+
+    .btn {
+        transition:
+            color 180ms ease-out,
+            background-color 180ms ease-out,
+            border-color 180ms ease-out,
+            box-shadow 180ms ease-out,
+            transform 180ms ease-out;
+    }
+
+    .btn-primary {
+        &:hover,
+        &:focus-visible {
+            transform: translateY(-2px);
+        }
+    }
+
+    .btn-secondary {
+        &:hover,
+        &:focus-visible {
+            transform: translateY(-1px);
+        }
+    }
+
+    .status-badge {
+        display: inline-block;
+        transform-origin: center;
+        animation-name: status-pulse;
+        animation-duration: 2.4s;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
+}
+/* this is for the live badge to still be noticeable */
+@media (prefers-reduced-motion: reduce) {
+    .status-badge {
+        animation: none;
+        opacity: 0.9;
+        border: 2px solid currentColor;
+    }
+}
