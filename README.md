@@ -64,4 +64,6 @@ dist/
 - [Shape-Outside](https://www.youtube.com/watch?v=KY7MboGwRE0)
 - [Logical Properties](https://youtu.be/u-Aw4Pyw2fA)
 - [Masonry CSS](https://youtu.be/WPKIWkG6wYs)
-- [Scroll-Driven Animations](unit-6/motion/index.html)
+- [Modular Scale Tokens and Typographic Rhythm](https://youtu.be/IBeLs6ASbaY)
+- [Form Control Styling Beyond the Basics](https://youtu.be/H-fVdiUufZc)
+- [Scroll-Driven Animations](https://youtu.be/Y4IuCJo_VBs)
