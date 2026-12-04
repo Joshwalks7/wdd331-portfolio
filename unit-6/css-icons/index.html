@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A teaching demo of pure CSS icons and a hamburger-to-close morph.">
+    <title>Pure CSS Icons | Joshua Walker</title>
+    <link rel="stylesheet" href="../../css/main.css">
+    <link rel="stylesheet" href="css-icons.css">
+    <script src="../../js/theme-preference.js"></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="site-name" href="../../index.html">portfolio</a>
+        <nav aria-label="Main navigation">
+            <a href="../../index.html">Home</a>
+            <a href="../../index.html#assignments">Projects</a>
+            <a href="../../contact.html" class="nav-cta">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">Choose topic · Unit 6</p>
+            <h1>Pure CSS Icons</h1>
+            <p class="hero-copy">Small, geometric shapes built from borders, transforms, and pseudo-elements. No SVG, no image files, and no extra icon markup.</p>
+        </section>
+
+        <section class="toolkit" aria-labelledby="toolkit-title">
+            <div class="section-heading">
+                <p class="eyebrow">The technique toolkit</p>
+                <h2 id="toolkit-title">Three shapes, three techniques</h2>
+            </div>
+            <div class="icon-grid">
+                <article class="icon-card">
+                    <div class="icon-stage" aria-hidden="true"><span class="icon icon-triangle"></span></div>
+                    <h3>Border triangle</h3>
+                    <p>A zero-width element turns its colored border into a crisp directional shape.</p>
+                    <code>border-top: 12px solid currentColor</code>
+                </article>
+                <article class="icon-card">
+                    <div class="icon-stage" aria-hidden="true"><span class="icon icon-chevron"></span></div>
+                    <h3>Rotated borders</h3>
+                    <p>Two adjacent borders make an L-shape that rotates into a flexible chevron.</p>
+                    <code>transform: rotate(45deg)</code>
+                </article>
+                <article class="icon-card">
+                    <div class="icon-stage" aria-hidden="true"><span class="icon icon-plus"></span></div>
+                    <h3>Pseudo-elements</h3>
+                    <p><code>::before</code> and <code>::after</code> add two paintable layers to one element.</p>
+                    <code>position: absolute</code>
+                </article>
+            </div>
+        </section>
+
+        <section class="morph-demo" aria-labelledby="morph-title">
+            <div class="demo-copy">
+                <p class="eyebrow">Interactive demo</p>
+                <h2 id="morph-title">The hamburger-to-close morph</h2>
+                <p>The menu button uses its element as the middle bar, then adds the top and bottom bars with pseudo-elements. Toggle it to see the bars move to the center and rotate into an X.</p>
+                <div class="demo-options">
+                    <label><input id="slow-motion" type="checkbox"> Slow motion</label>
+                    <label><input id="reduced-motion" type="checkbox"> Emulate reduced motion</label>
+                </div>
+                <p class="state-line">State: <strong id="menu-state">Closed</strong></p>
+            </div>
+            <div class="demo-stage">
+                <button class="menu-button" type="button" aria-expanded="false" aria-controls="demo-menu">
+                    <span class="hamburger" aria-hidden="true"></span>
+                    <span class="visually-hidden">Toggle menu</span>
+                </button>
+                <div id="demo-menu" class="demo-menu" hidden>
+                    <a href="#toolkit-title">Toolkit</a>
+                    <a href="#morph-title">Morph details</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison" aria-labelledby="comparison-title">
+            <p class="eyebrow">Choosing the right tool</p>
+            <h2 id="comparison-title">CSS icons vs. SVG sprites</h2>
+            <div class="comparison-grid">
+                <div><span class="compare-label">Prefer CSS icons</span><p>Simple geometric shapes, a one-off control, or a morph animation where the CSS is part of the interaction.</p></div>
+                <div><span class="compare-label">Prefer SVG sprites</span><p>Complex logos and illustrations, larger reused icon sets, or shapes that need dedicated SVG accessibility patterns.</p></div>
+            </div>
+            <p class="accessibility-note"><strong>Accessibility note:</strong> the CSS shape is decorative. The button supplies the accessible name, role, and <code>aria-expanded</code> state.</p>
+        </section>
+    </main>
+
+    <footer><p class="muted-color">Joshua Walker · WDD 331R Advanced CSS</p></footer>
+
+    <script>
+        const menuButton = document.querySelector('.menu-button');
+        const hamburger = document.querySelector('.hamburger');
+        const menu = document.querySelector('#demo-menu');
+        const menuState = document.querySelector('#menu-state');
+        const slowMotion = document.querySelector('#slow-motion');
+        const reducedMotion = document.querySelector('#reduced-motion');
+
+        menuButton.addEventListener('click', () => {
+            const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+            menuButton.setAttribute('aria-expanded', String(!isOpen));
+            hamburger.classList.toggle('is-open', !isOpen);
+            menu.hidden = isOpen;
+            menuState.textContent = isOpen ? 'Closed' : 'Open';
+        });
+
+        slowMotion.addEventListener('change', () => {
+            document.body.classList.toggle('slow-motion', slowMotion.checked);
+        });
+
+        reducedMotion.addEventListener('change', () => {
+            document.body.classList.toggle('force-reduced-motion', reducedMotion.checked);
+        });
+    </script>
+</body>
+</html>
