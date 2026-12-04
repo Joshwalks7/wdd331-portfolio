@@ -67,3 +67,4 @@ dist/
 - [Modular Scale Tokens and Typographic Rhythm](https://youtu.be/IBeLs6ASbaY)
 - [Form Control Styling Beyond the Basics](https://youtu.be/H-fVdiUufZc)
 - [Scroll-Driven Animations](https://youtu.be/Y4IuCJo_VBs)
+- [Pure CSS Icons](unit-6/css-icons/index.html)
