@@ -15,7 +15,7 @@
     h3 {
         font-size: 14pt;
     }
-    body > header {
+    body > header, .print-button {
         display: none;
     }
     header {

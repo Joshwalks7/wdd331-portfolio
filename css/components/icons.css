@@ -1,0 +1,26 @@
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    flex-shrink: 0;
+}
+
+.print-button {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    .icon {
+        inline-size: 1.5em;
+        block-size: 1.5em;
+    }
+    &:focus-visible {
+        outline: var(--outline-width) solid var(--color-accent);
+        outline-offset: 3px;
+    }
+}
