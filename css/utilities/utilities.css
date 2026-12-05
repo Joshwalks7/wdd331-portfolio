@@ -12,3 +12,8 @@
     white-space: nowrap;
     border: 0;
 }
+
+.theme-menu > summary.theme-override::before {
+    content: none;
+    display: none;
+}
